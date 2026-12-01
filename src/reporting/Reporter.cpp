@@ -2,12 +2,15 @@
 #include <iostream>
 #include <string>
 #ifdef _WIN32
+#ifndef NOMINMAX
 #define NOMINMAX
+#endif
 #include <windows.h>
 #endif
 
 namespace duplicate_finder {
 namespace {
+// Emite rutas UTF-8 en ambos formatos, convirtiendo desde UTF-16 en Windows.
 std::string path_utf8(const std::filesystem::path& path) {
 #ifdef _WIN32
     const auto wide = path.wstring();
@@ -17,9 +20,11 @@ std::string path_utf8(const std::filesystem::path& path) {
     WideCharToMultiByte(CP_UTF8, 0, wide.data(), static_cast<int>(wide.size()), out.data(), count, nullptr, nullptr);
     return out;
 #else
-    return path.u8string();
+    const auto encoded = path.u8string();
+    return std::string(reinterpret_cast<const char*>(encoded.data()), encoded.size());
 #endif
 }
+// Escapa comillas, barras inversas y controles para conservar JSON válido.
 std::string json_escape(const std::string& value) {
     std::string out;
     for (unsigned char c : value) {
@@ -37,6 +42,7 @@ std::string json_escape(const std::string& value) {
     return out;
 }
 }
+// Informe para lectura humana; muestra el tamaño de cada miembro y los errores parciales.
 void print_human_report(const ScanResult& result) {
     std::cout << "Archivos encontrados: " << result.filesDiscovered << '\n'
               << "Archivos con hash calculado: " << result.filesHashed << '\n'
@@ -53,6 +59,7 @@ void print_human_report(const ScanResult& result) {
         for (const auto& error : result.errors) std::cout << "  " << error << '\n';
     }
 }
+// Serialización JSON manual para evitar dependencias externas.
 void print_json_report(const ScanResult& result) {
     std::cout << "{\n  \"files_discovered\": " << result.filesDiscovered
               << ",\n  \"files_hashed\": " << result.filesHashed

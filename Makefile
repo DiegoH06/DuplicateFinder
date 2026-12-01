@@ -15,7 +15,9 @@ src/%.o: src/%.cpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
-	$(RM) $(OBJECTS) $(TARGET) DuplicateFinder
+	$(RM) $(OBJECTS) $(TARGET) DuplicateFinder scanner_tests.exe
 
 test: $(TARGET)
-	python tests/test_cli.py ./$(TARGET)
+	$(CXX) $(CXXFLAGS) tests/scanner_tests.cpp src/scanner/Scanner.cpp src/hashing/Sha256.cpp -o scanner_tests.exe
+	./scanner_tests.exe
+	powershell -NoProfile -ExecutionPolicy Bypass -File tests/test_cli.ps1 -ExePath "$(TARGET)"

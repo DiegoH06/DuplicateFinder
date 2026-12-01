@@ -5,7 +5,7 @@
 
 namespace duplicate_finder {
 
-// Returns an error instead of throwing for ordinary file I/O failures.
+// Calcula SHA-256 por bloques; devuelve false y describe fallos normales de E/S en error.
 bool sha256_file(const std::filesystem::path& path, std::string& digest, std::string& error);
 
 } // namespace duplicate_finder

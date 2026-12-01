@@ -2,6 +2,7 @@
 #include "../models/ScanResult.hpp"
 
 namespace duplicate_finder {
-void print_human_report(const ScanResult& result);
-void print_json_report(const ScanResult& result);
+    // Renderizan el mismo resultado para terminal o para consumidores JSON.
+    void print_human_report(const ScanResult& result);
+    void print_json_report(const ScanResult& result);
 }
