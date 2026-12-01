@@ -21,7 +21,7 @@ DuplicateFinder es una herramienta CLI de solo lectura para localizar archivos d
 ![DuplicateFinder - Scan](images/Scan.png)
 
 ### Resultados en formato JSON
-![DuplicateFinder - JSON Output](images/Scan-json.png)
+![DuplicateFinder - JSON Output](images/Scan-Json.png)
 
 ## Tecnologías y requisitos
 
