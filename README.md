@@ -14,7 +14,7 @@ DuplicateFinder es una herramienta CLI de solo lectura para localizar archivos d
 
 ## Capturas de pantalla
 
-### Versión y ayuda
+### Inicialización, versión y ayuda
 ![DuplicateFinder - Version and Help](images/Help-version.png)
 
 ### Detección de archivos duplicados
