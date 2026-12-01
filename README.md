@@ -12,6 +12,17 @@ DuplicateFinder es una herramienta CLI de solo lectura para localizar archivos d
 - Detecta cambios de tamaño o fecha de modificación mientras se calcula un hash y omite ese resultado.
 - No elimina, modifica ni mueve archivos.
 
+## Capturas de pantalla
+
+### Versión y ayuda
+![DuplicateFinder - Version and Help](images/help-version.png)
+
+### Detección de archivos duplicados
+![DuplicateFinder - Scan](images/scan.png)
+
+### Resultados en formato JSON
+![DuplicateFinder - JSON Output](images/scan-json.png)
+
 ## Tecnologías y requisitos
 
 - C++20 y GCC MinGW-w64 (probado con TDM-GCC 10.3.0).
